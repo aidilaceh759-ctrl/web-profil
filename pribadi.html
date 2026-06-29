@@ -1,0 +1,1643 @@
+<!doctype html>
+<html class="scroll-smooth" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Warung Cek Dil - Menu Makanan Aceh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green-deep: #1a4a2e;
+        --green-mid: #2d6a4f;
+        --green-accent: #52b788;
+        --gold: #d4a853;
+        --gold-light: #f0c96b;
+        --cream: #fdf6ec;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--cream);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ===== BACK BUTTON ===== */
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        background: rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.9);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        border-radius: 50px;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        backdrop-filter: blur(4px);
+      }
+
+      .btn-back:hover {
+        background: rgba(212, 168, 83, 0.3);
+        border-color: var(--gold-light);
+        color: var(--gold-light);
+        transform: translateX(-3px);
+      }
+
+      .btn-back .arrow-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        font-size: 11px;
+        transition: transform 0.3s ease;
+      }
+
+      .btn-back:hover .arrow-icon {
+        transform: translateX(-2px);
+      }
+
+      /* ===== WA FLOAT BUTTON ===== */
+      .wa-float {
+        position: fixed;
+        bottom: 28px;
+        right: 24px;
+        z-index: 9999;
+        width: 58px;
+        height: 58px;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.6rem;
+        box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+        text-decoration: none;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: waPulse 2.5s infinite;
+      }
+      .wa-float:hover {
+        transform: scale(1.15);
+        box-shadow: 0 10px 32px rgba(37, 211, 102, 0.6);
+      }
+      @keyframes waPulse {
+        0%,
+        100% {
+          box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+        }
+        50% {
+          box-shadow:
+            0 6px 36px rgba(37, 211, 102, 0.75),
+            0 0 0 10px rgba(37, 211, 102, 0.1);
+        }
+      }
+
+      /* ===== BACKGROUND ===== */
+      #bg-pattern {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(82, 183, 136, 0.08) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(212, 168, 83, 0.06) 0%,
+            transparent 50%
+          ),
+          url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232d6a4f' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--green-deep) 0%,
+          var(--green-mid) 60%,
+          #3a7a5c 100%
+        );
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      .logo-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.75rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 0.02em;
+      }
+
+      nav a {
+        position: relative;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        padding: 4px 2px;
+        transition: color 0.3s ease;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold-light);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover {
+        color: var(--gold-light);
+      }
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      /* ===== HERO ===== */
+      .hero-section {
+        background: linear-gradient(
+          135deg,
+          var(--green-deep) 0%,
+          var(--green-mid) 100%
+        );
+        position: relative;
+        overflow: hidden;
+        padding: 5rem 1rem;
+        text-align: center;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 C60 20 80 20 100 50 C80 80 60 80 50 100 C40 80 20 80 0 50 C20 20 40 20 50 0Z' fill='rgba(255,255,255,0.02)'/%3E%3C/svg%3E")
+          repeat;
+        background-size: 120px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(212, 168, 83, 0.2);
+        border: 1px solid rgba(212, 168, 83, 0.4);
+        color: var(--gold-light);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 6px 18px;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-title span {
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-desc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+      }
+
+      /* ===== SECTION TITLES ===== */
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--green-deep);
+        margin-bottom: 0.5rem;
+      }
+
+      .section-divider {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        border-radius: 2px;
+        margin: 0 auto 2.5rem;
+      }
+
+      /* ===== MENU CARDS ===== */
+      .menu-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(45, 106, 79, 0.08);
+      }
+
+      .menu-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(26, 74, 46, 0.18);
+        border-color: rgba(82, 183, 136, 0.3);
+      }
+
+      .menu-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .menu-card:hover img {
+        transform: scale(1.07);
+      }
+
+      .card-img-wrapper {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .card-img-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(26, 74, 46, 0.3) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .card-body {
+        padding: 1.4rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .card-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--green-deep);
+        margin-bottom: 0.5rem;
+      }
+
+      .card-desc {
+        color: #5a6a60;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.2rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(82, 183, 136, 0.2);
+      }
+
+      .card-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--green-mid);
+      }
+
+      .btn-tambah {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(
+          135deg,
+          var(--green-mid),
+          var(--green-accent)
+        );
+        color: var(--white);
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(45, 106, 79, 0.35);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .btn-tambah:hover {
+        transform: scale(1.08);
+        box-shadow: 0 8px 20px rgba(45, 106, 79, 0.5);
+        background: linear-gradient(
+          135deg,
+          var(--green-accent),
+          var(--green-mid)
+        );
+      }
+
+      .btn-tambah:active {
+        transform: scale(0.96);
+      }
+
+      /* ===== CART ===== */
+      .cart-section {
+        background: var(--white);
+        border-radius: 24px;
+        box-shadow: 0 8px 40px rgba(26, 74, 46, 0.1);
+        padding: 2.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        border: 1px solid rgba(82, 183, 136, 0.15);
+      }
+
+      .cart-table thead tr {
+        background: linear-gradient(
+          135deg,
+          var(--green-deep),
+          var(--green-mid)
+        );
+        color: var(--white);
+      }
+
+      .cart-table thead th {
+        padding: 1rem 1.25rem;
+        font-weight: 700;
+        font-size: 0.875rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .cart-table thead th:first-child {
+        border-radius: 12px 0 0 0;
+      }
+      .cart-table thead th:last-child {
+        border-radius: 0 12px 0 0;
+      }
+
+      .cart-table tbody td {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid rgba(82, 183, 136, 0.15);
+        color: var(--green-deep);
+        font-weight: 600;
+      }
+
+      .cart-table tfoot td {
+        padding: 1rem 1.25rem;
+        background: rgba(82, 183, 136, 0.08);
+        font-weight: 700;
+        color: var(--green-deep);
+      }
+
+      .btn-qty {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        cursor: pointer;
+        background: transparent;
+        transition: all 0.2s ease;
+        line-height: 1;
+      }
+
+      .btn-qty:hover {
+        background: currentColor;
+        color: white;
+      }
+
+      .btn-remove-item {
+        background: none;
+        border: none;
+        color: #e05252;
+        cursor: pointer;
+        font-size: 1rem;
+        padding: 6px 10px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+
+      .btn-remove-item:hover {
+        background: rgba(224, 82, 82, 0.1);
+        transform: scale(1.15);
+      }
+
+      .btn-clear {
+        background: transparent;
+        color: #c0392b;
+        border: 2px solid #c0392b;
+        padding: 11px 26px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        letter-spacing: 0.04em;
+      }
+
+      .btn-clear:hover {
+        background: #c0392b;
+        color: white;
+        transform: scale(1.04);
+        box-shadow: 0 6px 18px rgba(192, 57, 43, 0.35);
+      }
+
+      .btn-checkout {
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        letter-spacing: 0.04em;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      }
+
+      .btn-checkout:hover {
+        transform: scale(1.06);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.55);
+      }
+
+      /* ===== RATING ===== */
+      .rating-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(26, 74, 46, 0.08);
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+        border: 1px solid rgba(82, 183, 136, 0.12);
+        transition: all 0.3s ease;
+      }
+
+      .rating-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(26, 74, 46, 0.15);
+        border-color: rgba(82, 183, 136, 0.3);
+      }
+
+      .rating-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 3px solid var(--gold-light);
+        box-shadow: 0 4px 12px rgba(212, 168, 83, 0.3);
+      }
+
+      .rating-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--green-deep);
+      }
+
+      .rating-menu {
+        color: var(--green-accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      .rating-stars {
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+      }
+
+      .rating-comment {
+        color: #5a6a60;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      /* ===== KONTAK ===== */
+      .kontak-section {
+        background: var(--white);
+        border-radius: 24px;
+        box-shadow: 0 8px 40px rgba(26, 74, 46, 0.1);
+        padding: 2.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .kontak-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        background: rgba(82, 183, 136, 0.06);
+        border-radius: 14px;
+        border: 1px solid rgba(82, 183, 136, 0.15);
+        transition: all 0.3s ease;
+      }
+
+      .kontak-item:hover {
+        background: rgba(82, 183, 136, 0.12);
+        transform: translateX(5px);
+      }
+
+      .kontak-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--green-mid),
+          var(--green-accent)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      /* ===== FADE IN ===== */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .fade-in-1 {
+        animation-delay: 0.1s;
+      }
+      .fade-in-2 {
+        animation-delay: 0.2s;
+      }
+      .fade-in-3 {
+        animation-delay: 0.3s;
+      }
+      .fade-in-4 {
+        animation-delay: 0.4s;
+      }
+      .fade-in-5 {
+        animation-delay: 0.5s;
+      }
+      .fade-in-6 {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== SCROLLBAR ===== */
+      .cart-scroll::-webkit-scrollbar {
+        height: 6px;
+      }
+      .cart-scroll::-webkit-scrollbar-track {
+        background: #f0f4f1;
+        border-radius: 3px;
+      }
+      .cart-scroll::-webkit-scrollbar-thumb {
+        background: var(--green-accent);
+        border-radius: 3px;
+      }
+
+      /* ===== MOBILE MENU ===== */
+      #mobile-menu a {
+        display: block;
+        padding: 0.9rem 1.5rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.2s;
+      }
+      #mobile-menu a:hover {
+        background: rgba(82, 183, 136, 0.25);
+        color: var(--gold-light);
+        padding-left: 2rem;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: linear-gradient(135deg, var(--green-deep), #0f2d1c);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 2rem 1rem;
+        text-align: center;
+        margin-top: 6rem;
+      }
+
+      footer::before {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 0 auto 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg-pattern"></div>
+
+    <!-- Header -->
+    <header role="banner">
+      <div
+        class="container mx-auto px-5 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="btn-back"
+            ><span class="arrow-icon"><i class="fas fa-arrow-left"></i></span>
+            Beranda</a
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <img
+            alt="Logo Warung Cek Dil"
+            class="rounded-full w-10 h-10 object-cover ring-2 ring-yellow-400 ring-offset-1 ring-offset-green-800"
+            src="https://storage.googleapis.com/a1aa/image/1860d86a-0319-488b-5493-9e42f2913f84.jpg"
+            width="40"
+            height="40"
+            loading="lazy"
+          />
+          <span class="logo-text">Warung Cek Dil</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#menu">Menu</a>
+          <a href="#keranjang">Keranjang</a>
+          <a href="#rating">Rating</a>
+          <a href="#kontak">Kontak</a>
+          <a
+            href="dirisendiri.html"
+            style="
+              background: linear-gradient(
+                135deg,
+                var(--gold),
+                var(--gold-light)
+              );
+              color: var(--green-deep);
+              padding: 8px 22px;
+              border-radius: 50px;
+              font-weight: 800;
+              letter-spacing: 0.04em;
+              transition: all 0.3s ease;
+            "
+            >Login</a
+          >
+        </nav>
+        <button
+          id="btn-menu"
+          class="md:hidden text-white text-xl p-2"
+          aria-label="Toggle menu"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden"
+        style="background: rgba(26, 74, 46, 0.97)"
+      >
+        <a href="#menu">Menu</a>
+        <a href="#keranjang">Keranjang</a>
+        <a href="#rating">Rating</a>
+        <a href="#kontak">Kontak</a>
+        <a href="dirisendiri.html">Login</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-badge">🍃 Makanan Khas Aceh Autentik</div>
+      <h1 class="hero-title">
+        Selamat Datang di<br /><span>Warung Cek Dil</span>
+      </h1>
+      <p class="hero-desc">
+        Menyajikan cita rasa Aceh yang lezat dan autentik. Pilih menu favorit
+        Anda dan nikmati sajian istimewa kami!
+      </p>
+      <a
+        href="#menu"
+        style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: linear-gradient(135deg, var(--gold), var(--gold-light));
+          color: var(--green-deep);
+          padding: 14px 32px;
+          border-radius: 50px;
+          font-weight: 800;
+          font-size: 1rem;
+          text-decoration: none;
+          box-shadow: 0 8px 28px rgba(212, 168, 83, 0.45);
+          transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        "
+        onmouseover="this.style.transform = 'scale(1.06)'"
+        onmouseout="this.style.transform = 'scale(1)'"
+      >
+        <i class="fas fa-utensils"></i> Lihat Menu
+      </a>
+    </section>
+
+    <main
+      class="container mx-auto px-5 py-14"
+      style="position: relative; z-index: 1"
+    >
+      <!-- MENU SECTION -->
+      <section id="menu" class="mb-20 fade-in fade-in-1">
+        <div class="text-center mb-10">
+          <p
+            style="
+              color: var(--green-accent);
+              font-weight: 700;
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              font-size: 0.85rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Pilihan Terbaik Kami
+          </p>
+          <h2 class="section-title">Menu Makanan Aceh</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7"
+          id="menu-list"
+        >
+          <article
+            class="menu-card fade-in fade-in-2"
+            data-name="Mie Aceh"
+            data-price="25000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Mie Aceh"
+                src="https://storage.googleapis.com/a1aa/image/c84dfcef-d9a2-41d6-3ff3-1497f7f61400.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Mie Aceh</h4>
+              <p class="card-desc">
+                Mie kuning khas Aceh dengan bumbu rempah pedas, disajikan dengan
+                udang dan daging sapi.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 25.000</span>
+                <button class="btn-tambah" aria-label="Tambah Mie Aceh">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-2"
+            data-name="Nasi Gurih"
+            data-price="20000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Nasi Gurih"
+                src="https://storage.googleapis.com/a1aa/image/02cc01cf-d618-443a-873b-a4a22c097edb.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Nasi Gurih</h4>
+              <p class="card-desc">
+                Nasi gurih khas Aceh yang harum dengan santan, disajikan dengan
+                lauk ayam goreng dan sambal.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 20.000</span>
+                <button class="btn-tambah" aria-label="Tambah Nasi Gurih">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-3"
+            data-name="Kuah Pliek U"
+            data-price="30000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Kuah Pliek U"
+                src="https://storage.googleapis.com/a1aa/image/0d4d0388-0a50-4daf-a5da-74c4703e6a06.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Kuah Pliek U</h4>
+              <p class="card-desc">
+                Sup khas Aceh dengan kuah hitam pekat dari pliek u, berisi sayur
+                dan daging pilihan.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 30.000</span>
+                <button class="btn-tambah" aria-label="Tambah Kuah Pliek U">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-3"
+            data-name="Roti Canai"
+            data-price="15000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Roti Canai"
+                src="https://storage.googleapis.com/a1aa/image/4e0fe180-bb8d-40f2-cad3-b5f15a2935bd.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Roti Canai</h4>
+              <p class="card-desc">
+                Roti canai khas Aceh yang renyah, cocok disantap dengan kuah
+                kari hangat.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 15.000</span>
+                <button class="btn-tambah" aria-label="Tambah Roti Canai">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-4"
+            data-name="Ayam Tangkap"
+            data-price="35000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Ayam Tangkap"
+                src="https://storage.googleapis.com/a1aa/image/5e607ebb-1b60-49a6-b3ac-627c3fae6ccb.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Ayam Tangkap</h4>
+              <p class="card-desc">
+                Ayam goreng khas Aceh yang renyah dengan rempah-rempah dan daun
+                kari yang harum.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 35.000</span>
+                <button class="btn-tambah" aria-label="Tambah Ayam Tangkap">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-4"
+            data-name="Sate Matang"
+            data-price="28000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Sate Matang"
+                src="https://storage.googleapis.com/a1aa/image/0b3a137e-2607-4bc8-e858-5f85a15bf843.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Sate Matang</h4>
+              <p class="card-desc">
+                Sate khas Aceh dengan daging sapi yang dibakar dan disajikan
+                dengan saus kacang kental.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 28.000</span>
+                <button class="btn-tambah" aria-label="Tambah Sate Matang">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-5"
+            data-name="Kue Adee"
+            data-price="12000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Kue Adee"
+                src="https://storage.googleapis.com/a1aa/image/eedd7dde-561c-4d9c-6d73-13702af1340c.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Kue Adee</h4>
+              <p class="card-desc">
+                Kue tradisional Aceh yang manis terbuat dari tepung beras dan
+                gula merah, cocok untuk pencuci mulut.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 12.000</span>
+                <button class="btn-tambah" aria-label="Tambah Kue Adee">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="menu-card fade-in fade-in-5"
+            data-name="Es Timun Serut"
+            data-price="10000"
+            tabindex="0"
+          >
+            <div class="card-img-wrapper">
+              <img
+                alt="Es Timun Serut"
+                src="https://storage.googleapis.com/a1aa/image/e81a9da6-f736-42b2-b5db-d99c1fcb5371.jpg"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <h4 class="card-name">Es Timun Serut</h4>
+              <p class="card-desc">
+                Minuman segar khas Aceh dengan timun serut, es serut, dan sirup
+                manis yang menyegarkan.
+              </p>
+              <div class="card-footer">
+                <span class="card-price">Rp 10.000</span>
+                <button class="btn-tambah" aria-label="Tambah Es Timun Serut">
+                  <i class="fas fa-cart-plus"></i> Tambah
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- KERANJANG SECTION -->
+      <section id="keranjang" class="mb-20 fade-in fade-in-2">
+        <div class="text-center mb-10">
+          <p
+            style="
+              color: var(--green-accent);
+              font-weight: 700;
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              font-size: 0.85rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Pesanan Anda
+          </p>
+          <h2 class="section-title">Keranjang Pesanan</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="cart-section">
+          <div
+            class="overflow-x-auto cart-scroll rounded-xl"
+            style="border: 1px solid rgba(82, 183, 136, 0.2)"
+          >
+            <table
+              class="cart-table w-full text-left border-collapse"
+              style="min-width: 580px"
+            >
+              <thead>
+                <tr>
+                  <th>Nama Menu</th>
+                  <th>Harga</th>
+                  <th class="text-center">Jumlah</th>
+                  <th>Subtotal</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="cart-items">
+                <tr>
+                  <td
+                    colspan="5"
+                    class="text-center py-10"
+                    style="color: #9ab0a0"
+                  >
+                    <i
+                      class="fas fa-shopping-cart"
+                      style="
+                        font-size: 2rem;
+                        opacity: 0.3;
+                        display: block;
+                        margin-bottom: 0.75rem;
+                      "
+                    ></i>
+                    Keranjang masih kosong
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td
+                    colspan="3"
+                    class="text-right font-bold"
+                    style="border-top: 2px solid rgba(82, 183, 136, 0.3)"
+                  >
+                    <span
+                      style="
+                        font-family: &quot;Playfair Display&quot;, serif;
+                        font-size: 1rem;
+                      "
+                      >Total Pembayaran</span
+                    >
+                  </td>
+                  <td
+                    id="cart-total"
+                    colspan="2"
+                    style="
+                      border-top: 2px solid rgba(82, 183, 136, 0.3);
+                      font-family: &quot;Playfair Display&quot;, serif;
+                      font-size: 1.2rem;
+                      color: var(--green-mid);
+                    "
+                  >
+                    Rp 0
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div
+            class="mt-5 flex items-center gap-2 justify-end"
+            style="color: #7a9a85; font-size: 0.82rem; font-weight: 600"
+          >
+            <i
+              class="fab fa-whatsapp"
+              style="color: #25d366; font-size: 1rem"
+            ></i>
+            Pesanan akan dikirim otomatis ke WhatsApp
+            <strong style="color: var(--green-mid)">0896-2606-0199</strong>
+          </div>
+          <div class="mt-3 flex flex-wrap justify-end gap-4">
+            <button class="btn-clear" id="btn-clear">
+              <i class="fas fa-trash-alt mr-2"></i>Bersihkan
+            </button>
+            <button class="btn-checkout" id="btn-checkout">
+              <i class="fab fa-whatsapp mr-2"></i>Pesan via WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RATING SECTION -->
+      <section id="rating" class="mb-20 fade-in fade-in-3">
+        <div class="text-center mb-10">
+          <p
+            style="
+              color: var(--green-accent);
+              font-weight: 700;
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              font-size: 0.85rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Kata Mereka
+          </p>
+          <h2 class="section-title">Rating dari Pelanggan</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div
+          style="
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+          "
+        >
+          <div class="rating-card fade-in fade-in-2">
+            <img
+              class="rating-avatar"
+              src="https://storage.googleapis.com/a1aa/image/59638e8c-2885-4320-6be5-98a379c7706c.jpg"
+              alt="Aidil"
+              loading="lazy"
+            />
+            <div>
+              <div class="rating-name">Aidil</div>
+              <div class="rating-menu">
+                <i class="fas fa-utensils mr-1"></i> Mie Aceh
+              </div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i>
+                <span
+                  style="color: #5a6a60; font-size: 0.8rem; font-weight: 700"
+                  >4.5/5</span
+                >
+              </div>
+              <p class="rating-comment">
+                Mie Aceh-nya sangat lezat dan pedasnya pas! Saya suka tekstur
+                mie dan bumbunya yang kaya rempah.
+              </p>
+            </div>
+          </div>
+
+          <div class="rating-card fade-in fade-in-3">
+            <img
+              class="rating-avatar"
+              src="https://storage.googleapis.com/a1aa/image/1835cc4c-7d2e-464d-ae97-c204088f4e63.jpg"
+              alt="Rina Sari"
+              loading="lazy"
+            />
+            <div>
+              <div class="rating-name">Rina Sari</div>
+              <div class="rating-menu">
+                <i class="fas fa-utensils mr-1"></i> Ayam Tangkap
+              </div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="far fa-star"></i>
+                <span
+                  style="color: #5a6a60; font-size: 0.8rem; font-weight: 700"
+                  >4.0/5</span
+                >
+              </div>
+              <p class="rating-comment">
+                Ayam Tangkap-nya renyah dan bumbunya meresap sampai ke tulang.
+                Mantap sekali!
+              </p>
+            </div>
+          </div>
+
+          <div class="rating-card fade-in fade-in-4">
+            <img
+              class="rating-avatar"
+              src="https://storage.googleapis.com/a1aa/image/0ae367d5-e07c-403c-7b20-fe4598eea3f7.jpg"
+              alt="Dedi H"
+              loading="lazy"
+            />
+            <div>
+              <div class="rating-name">Dedi H</div>
+              <div class="rating-menu">
+                <i class="fas fa-utensils mr-1"></i> Nasi Gurih
+              </div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i
+                ><i class="far fa-star"></i>
+                <span
+                  style="color: #5a6a60; font-size: 0.8rem; font-weight: 700"
+                  >3.5/5</span
+                >
+              </div>
+              <p class="rating-comment">
+                Nasi Gurih-nya harum dan lauknya lengkap. Cocok untuk sarapan
+                pagi hari.
+              </p>
+            </div>
+          </div>
+
+          <div class="rating-card fade-in fade-in-4">
+            <img
+              class="rating-avatar"
+              src="https://storage.googleapis.com/a1aa/image/d52ad2eb-f16b-4660-a2ee-f9d826fec938.jpg"
+              alt="Maya S"
+              loading="lazy"
+            />
+            <div>
+              <div class="rating-name">Maya S</div>
+              <div class="rating-menu">
+                <i class="fas fa-utensils mr-1"></i> Sate Matang
+              </div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+                <span
+                  style="color: #5a6a60; font-size: 0.8rem; font-weight: 700"
+                  >5.0/5</span
+                >
+              </div>
+              <p class="rating-comment">
+                Sate Matang-nya empuk dan saus kacangnya gurih banget. Saya
+                pasti pesan lagi!
+              </p>
+            </div>
+          </div>
+
+          <div class="rating-card fade-in fade-in-5">
+            <img
+              class="rating-avatar"
+              src="https://storage.googleapis.com/a1aa/image/4557af3f-46eb-4893-dc19-0c619e3b13e7.jpg"
+              alt="Arif R"
+              loading="lazy"
+            />
+            <div>
+              <div class="rating-name">Arif R</div>
+              <div class="rating-menu">
+                <i class="fas fa-utensils mr-1"></i> Roti Canai
+              </div>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="far fa-star"></i
+                ><i class="far fa-star"></i>
+                <span
+                  style="color: #5a6a60; font-size: 0.8rem; font-weight: 700"
+                  >3.0/5</span
+                >
+              </div>
+              <p class="rating-comment">
+                Roti Canai-nya renyah tapi agak kurang gurih. Tapi tetap enak
+                untuk teman kari.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAK SECTION -->
+      <section id="kontak" class="mb-24 fade-in fade-in-4">
+        <div class="text-center mb-10">
+          <p
+            style="
+              color: var(--green-accent);
+              font-weight: 700;
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              font-size: 0.85rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Hubungi Kami
+          </p>
+          <h2 class="section-title">Kontak & Lokasi</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="kontak-section">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+              margin-bottom: 2rem;
+            "
+          >
+            <div class="kontak-item">
+              <div class="kontak-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: #9ab0a0;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    margin-bottom: 2px;
+                  "
+                >
+                  Email
+                </div>
+                <a
+                  href="mailto:aidilaceh759@gmail.com"
+                  style="
+                    color: var(--green-deep);
+                    font-weight: 700;
+                    text-decoration: none;
+                    hover: underline;
+                  "
+                  >aidilaceh759@gmail.com</a
+                >
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon"><i class="fab fa-whatsapp"></i></div>
+              <div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: #9ab0a0;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    margin-bottom: 2px;
+                  "
+                >
+                  WhatsApp
+                </div>
+                <a
+                  href="tel:+6289626060199"
+                  style="
+                    color: var(--green-deep);
+                    font-weight: 700;
+                    text-decoration: none;
+                  "
+                  >0896-2606-0199</a
+                >
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: #9ab0a0;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    margin-bottom: 2px;
+                  "
+                >
+                  Alamat
+                </div>
+                <address
+                  class="not-italic"
+                  style="color: var(--green-deep); font-weight: 700"
+                >
+                  Dayah Sinthop, Mila, Pidie, Aceh, Indonesia
+                </address>
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              border-radius: 16px;
+              overflow: hidden;
+              box-shadow: 0 6px 24px rgba(26, 74, 46, 0.12);
+              border: 1px solid rgba(82, 183, 136, 0.2);
+            "
+          >
+            <iframe
+              allowfullscreen=""
+              height="320"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63804.123456789!2d96.1234567!3d5.1234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3040a123456789ab%3A0xabcdef1234567890!2sDayah%20Sinthop%2C%20Mila%2C%20Pidie%2C%20Aceh!5e0!3m2!1sid!2sid!4v1687000000000!5m2!1sid!2sid"
+              style="border: 0; width: 100%"
+              title="Lokasi Warung Cek Dil"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.75rem;
+          margin-bottom: 0.75rem;
+        "
+      >
+        <img
+          src="https://storage.googleapis.com/a1aa/image/1860d86a-0319-488b-5493-9e42f2913f84.jpg"
+          alt="Logo"
+          style="width: 36px; height: 36px; border-radius: 50%; opacity: 0.8"
+        />
+        <span
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+          "
+          >Warung Cek Dil</span
+        >
+      </div>
+      <p style="font-size: 0.875rem">
+        © 2025 Warung Cek Dil · Makanan Khas Aceh. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a
+      id="wa-float-btn"
+      href="#"
+      class="wa-float"
+      title="Pesan via WhatsApp"
+      aria-label="Pesan via WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+      // Mobile menu toggle
+      document.getElementById("btn-menu").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      // Cart logic
+      const cartItemsEl = document.getElementById("cart-items");
+      const cartTotalEl = document.getElementById("cart-total");
+      let cart = [];
+
+      function formatRupiah(n) {
+        return "Rp " + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function renderCart() {
+        cartItemsEl.innerHTML = "";
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `<tr><td colspan="5" class="text-center py-10" style="color:#9ab0a0;">
+          <i class="fas fa-shopping-cart" style="font-size:2rem;opacity:0.3;display:block;margin-bottom:0.75rem;"></i>
+          Keranjang masih kosong</td></tr>`;
+          cartTotalEl.textContent = "Rp 0";
+          return;
+        }
+
+        let total = 0;
+        cart.forEach((item, i) => {
+          const sub = item.price * item.quantity;
+          total += sub;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+          <td style="font-weight:700; color:var(--green-deep);">${item.name}</td>
+          <td style="color:#5a6a60;">${formatRupiah(item.price)}</td>
+          <td class="text-center">
+            <button class="btn-qty btn-decrease" data-i="${i}" style="color:var(--green-mid);">−</button>
+            <span style="margin:0 10px; font-weight:700; color:var(--green-deep);">${item.quantity}</span>
+            <button class="btn-qty btn-increase" data-i="${i}" style="color:var(--green-mid);">+</button>
+          </td>
+          <td style="font-weight:700; color:var(--green-mid);">${formatRupiah(sub)}</td>
+          <td class="text-center">
+            <button class="btn-remove-item" data-i="${i}"><i class="fas fa-trash-alt"></i></button>
+          </td>`;
+          cartItemsEl.appendChild(tr);
+        });
+
+        cartTotalEl.textContent = formatRupiah(total);
+
+        document.querySelectorAll(".btn-increase").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            cart[e.currentTarget.dataset.i].quantity++;
+            renderCart();
+          }),
+        );
+        document.querySelectorAll(".btn-decrease").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            const i = e.currentTarget.dataset.i;
+            cart[i].quantity > 1 ? cart[i].quantity-- : cart.splice(i, 1);
+            renderCart();
+          }),
+        );
+        document.querySelectorAll(".btn-remove-item").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            cart.splice(e.currentTarget.dataset.i, 1);
+            renderCart();
+          }),
+        );
+      }
+
+      document.querySelectorAll(".btn-tambah").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const art = e.currentTarget.closest("article");
+          const name = art.dataset.name;
+          const price = parseInt(art.dataset.price);
+          const idx = cart.findIndex((x) => x.name === name);
+          idx !== -1
+            ? cart[idx].quantity++
+            : cart.push({ name, price, quantity: 1 });
+          renderCart();
+          // Mini feedback
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-check"></i> Ditambah!';
+          btn.style.background = "linear-gradient(135deg,#27ae60,#2ecc71)";
+          setTimeout(() => {
+            btn.innerHTML = orig;
+            btn.style.background = "";
+          }, 1200);
+        });
+      });
+
+      const WA_NUMBER = "6289626060199";
+
+      function kirimKeWA() {
+        if (!cart.length) {
+          alert("Keranjang kosong. Silakan tambahkan menu terlebih dahulu.");
+          return;
+        }
+        let msg = "Halo Warung Cek Dil! 👋\n";
+        msg += "Saya ingin memesan:\n\n";
+        let total = 0;
+        cart.forEach((item) => {
+          const sub = item.price * item.quantity;
+          msg += `✅ ${item.name} x${item.quantity} = ${formatRupiah(sub)}\n`;
+          total += sub;
+        });
+        msg += `\n💰 *Total: ${formatRupiah(total)}*`;
+        msg += "\n\nMohon konfirmasi pesanan saya. Terima kasih! 🙏";
+        const encoded = encodeURIComponent(msg);
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encoded}`, "_blank");
+        cart = [];
+        renderCart();
+      }
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        if (!cart.length) return alert("Keranjang sudah kosong.");
+        if (confirm("Yakin ingin mengosongkan keranjang?")) {
+          cart = [];
+          renderCart();
+        }
+      });
+
+      document
+        .getElementById("btn-checkout")
+        .addEventListener("click", kirimKeWA);
+
+      document.getElementById("wa-float-btn").addEventListener("click", (e) => {
+        e.preventDefault();
+        if (cart.length > 0) {
+          kirimKeWA();
+        } else {
+          window.open(`https://wa.me/${WA_NUMBER}`, "_blank");
+        }
+      });
+
+      renderCart();
+    </script>
+  </body>
+</html>

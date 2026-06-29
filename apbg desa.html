@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APBG Desa - Anggaran Pendapatan dan Belanja Gampong</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --hijau: #1a6b3c;
+        --hijau-muda: #2d9e5f;
+        --hijau-terang: #e6f4ed;
+        --emas: #c8942a;
+        --emas-muda: #fdf3e0;
+        --merah: #c0392b;
+        --abu: #f5f5f3;
+        --teks: #1a1a18;
+        --teks2: #555550;
+        --putih: #ffffff;
+        --border: #e0e0d8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #f7f7f5;
+        color: var(--teks);
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: linear-gradient(135deg, var(--hijau) 0%, #0d4a28 100%);
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+      }
+
+      /* ===== TOP BAR — berisi tombol Beranda ===== */
+      .header-top {
+        background: rgba(0, 0, 0, 0.25);
+        padding: 0 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 38px;
+        gap: 12px;
+      }
+
+      .header-top-info {
+        font-size: 11.5px;
+        opacity: 0.82;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ===== TOMBOL KEMBALI KE BERANDA ===== */
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 16px 6px 10px;
+        background: rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.92);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        transition: all 0.28s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+        backdrop-filter: blur(4px);
+      }
+      .btn-back:hover {
+        background: rgba(200, 148, 42, 0.35);
+        border-color: rgba(200, 148, 42, 0.6);
+        color: #fff;
+        transform: translateX(-2px);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+      }
+      .btn-back:active {
+        transform: translateX(0) scale(0.97);
+      }
+      .btn-back-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        font-size: 10px;
+        transition:
+          transform 0.28s ease,
+          background 0.28s ease;
+        flex-shrink: 0;
+      }
+      .btn-back:hover .btn-back-arrow {
+        transform: translateX(-2px);
+        background: rgba(200, 148, 42, 0.5);
+      }
+      .ta-badge {
+        font-size: 11.5px;
+        opacity: 0.75;
+        white-space: nowrap;
+      }
+
+      /* ===== HEADER MAIN ===== */
+      .header-main {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+      }
+      .logo-lingkar {
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      }
+      .header-teks h1 {
+        font-family: "Fraunces", serif;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .header-teks p {
+        font-size: 11.5px;
+        opacity: 0.78;
+        margin-top: 2px;
+      }
+
+      nav {
+        background: rgba(0, 0, 0, 0.15);
+        display: flex;
+        gap: 0;
+        padding: 0 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav a {
+        color: rgba(255, 255, 255, 0.82);
+        text-decoration: none;
+        padding: 9px 16px;
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      nav a:hover,
+      nav a.aktif {
+        color: white;
+        border-bottom-color: var(--emas);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #1a6b3c 0%,
+          #0d4a28 60%,
+          #163a1f 100%
+        );
+        padding: 44px 32px;
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero h2 {
+        font-family: "Fraunces", serif;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .hero p {
+        font-size: 14px;
+        opacity: 0.85;
+        position: relative;
+      }
+      .hero-tahun {
+        display: inline-block;
+        background: var(--emas);
+        color: white;
+        padding: 5px 18px;
+        border-radius: 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-top: 12px;
+        position: relative;
+      }
+
+      /* MAIN */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 16px 80px;
+      }
+
+      /* KARTU RINGKASAN */
+      .ringkasan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+      .kartu-angka {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .kartu-angka:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+      }
+      .kartu-angka::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+      }
+      .kartu-angka.pendapatan::before {
+        background: var(--hijau-muda);
+      }
+      .kartu-angka.belanja::before {
+        background: var(--merah);
+      }
+      .kartu-angka.pembiayaan::before {
+        background: var(--emas);
+      }
+      .kartu-angka.saldo::before {
+        background: #5b6abf;
+      }
+      .kartu-angka .label {
+        font-size: 11px;
+        color: var(--teks2);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .kartu-angka .nilai {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 6px 0 2px;
+        font-family: "Fraunces", serif;
+      }
+      .kartu-angka .keterangan {
+        font-size: 11.5px;
+        color: var(--teks2);
+      }
+      .kartu-angka .ikon {
+        font-size: 26px;
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        opacity: 0.12;
+      }
+
+      /* SEKSI */
+      section {
+        margin-bottom: 32px;
+      }
+      .seksi-judul {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--hijau-terang);
+      }
+      .seksi-judul h3 {
+        font-family: "Fraunces", serif;
+        font-size: 19px;
+        color: var(--hijau);
+      }
+      .seksi-judul .badge {
+        background: var(--hijau-terang);
+        color: var(--hijau);
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      /* TABEL */
+      .tabel-wrapper {
+        overflow-x: auto;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      thead th {
+        background: var(--hijau);
+        color: white;
+        padding: 11px 14px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 12.5px;
+      }
+      thead th:last-child {
+        text-align: right;
+      }
+      tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+      }
+      tbody tr:hover {
+        background: var(--abu);
+      }
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+      td {
+        padding: 10px 14px;
+      }
+      td:last-child {
+        text-align: right;
+        font-weight: 600;
+      }
+      .sub-baris td {
+        background: #f9f9f7;
+        color: var(--teks2);
+        font-size: 12.5px;
+      }
+      .sub-baris td:first-child {
+        padding-left: 28px;
+      }
+      .total-baris td {
+        background: var(--hijau-terang);
+        font-weight: 700;
+        color: var(--hijau);
+      }
+      .kode {
+        color: var(--teks2);
+        font-size: 11.5px;
+        font-family: monospace;
+      }
+
+      /* PROGRESS BAR */
+      .prog-bar-bg {
+        background: #e8e8e4;
+        border-radius: 4px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .prog-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.6s ease;
+      }
+
+      /* CHART */
+      .chart-area {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        padding: 22px;
+      }
+
+      /* REALISASI */
+      .realisasi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+      }
+      .kartu-realisasi {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        padding: 16px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .kartu-realisasi:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+      .kartu-realisasi .judul {
+        font-weight: 600;
+        font-size: 13.5px;
+        margin-bottom: 4px;
+      }
+      .kartu-realisasi .angka-real {
+        font-size: 17px;
+        font-weight: 700;
+        font-family: "Fraunces", serif;
+      }
+      .kartu-realisasi .angka-target {
+        font-size: 11.5px;
+        color: var(--teks2);
+      }
+      .persen {
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .persen.baik {
+        color: var(--hijau-muda);
+      }
+      .persen.sedang {
+        color: var(--emas);
+      }
+      .persen.kurang {
+        color: var(--merah);
+      }
+
+      /* INFO GRID */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 11px;
+      }
+      .info-item {
+        background: white;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding: 13px 15px;
+        transition: border-color 0.2s;
+      }
+      .info-item:hover {
+        border-color: var(--hijau-muda);
+      }
+      .info-item .info-label {
+        font-size: 10.5px;
+        color: var(--teks2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .info-item .info-val {
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      /* TABS */
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: white;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--teks2);
+        transition: all 0.2s;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .tab-btn:hover {
+        border-color: var(--hijau);
+        color: var(--hijau);
+      }
+      .tab-btn.aktif {
+        background: var(--hijau);
+        color: white;
+        border-color: var(--hijau);
+      }
+      .tab-konten {
+        display: none;
+      }
+      .tab-konten.aktif {
+        display: block;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--hijau);
+        color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        padding: 22px 32px;
+        font-size: 13px;
+        margin-top: 40px;
+      }
+      footer strong {
+        color: white;
+      }
+
+      /* CATATAN BOX */
+      .catatan-box {
+        margin-top: 14px;
+        padding: 13px 16px;
+        border-radius: 10px;
+        font-size: 13.5px;
+      }
+
+      @media (max-width: 640px) {
+        .header-main {
+          padding: 10px 14px;
+        }
+        .header-top {
+          padding: 0 14px;
+        }
+        nav {
+          padding: 0 6px;
+        }
+        main {
+          padding: 18px 10px 80px;
+        }
+        .hero {
+          padding: 28px 14px;
+        }
+        .hero h2 {
+          font-size: 20px;
+        }
+        .header-top-info {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <!-- TOP BAR: Beranda kiri · Info tengah · TA kanan -->
+      <div class="header-top">
+        <!-- TOMBOL KEMBALI KE BERANDA — di sini posisinya rapi & natural -->
+        <a href="index.html" class="btn-back" title="Kembali ke Beranda">
+          <span class="btn-back-arrow">&#8592;</span>
+          Beranda
+        </a>
+
+        <span class="header-top-info">
+          🏛️ Pemerintah Gampong Dayah Sinthop &nbsp;·&nbsp; Kab. Pidie
+          &nbsp;·&nbsp; Provinsi Aceh
+        </span>
+
+        <span class="ta-badge">TA 2025</span>
+      </div>
+
+      <!-- LOGO + JUDUL -->
+      <div class="header-main">
+        <div class="logo-lingkar">🌿</div>
+        <div class="header-teks">
+          <h1>APBG Gampong Dayah Sinthop</h1>
+          <p>
+            Anggaran Pendapatan dan Belanja Gampong &ndash; Tahun Anggaran 2025
+          </p>
+        </div>
+      </div>
+
+      <!-- NAVIGASI -->
+      <nav>
+        <a href="#ringkasan" class="aktif" onclick="setaktif(this)"
+          >Ringkasan</a
+        >
+        <a href="#pendapatan" onclick="setaktif(this)">Pendapatan</a>
+        <a href="#belanja" onclick="setaktif(this)">Belanja</a>
+        <a href="#pembiayaan" onclick="setaktif(this)">Pembiayaan</a>
+        <a href="#realisasi" onclick="setaktif(this)">Realisasi</a>
+        <a href="#profil" onclick="setaktif(this)">Profil Desa</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h2>Transparansi Keuangan Gampong</h2>
+      <p>Informasi APBG yang akuntabel dan terbuka untuk masyarakat</p>
+      <div class="hero-tahun">Tahun Anggaran 2025</div>
+    </div>
+
+    <main>
+      <!-- RINGKASAN -->
+      <div id="ringkasan">
+        <div class="ringkasan-grid">
+          <div class="kartu-angka pendapatan">
+            <div class="ikon">💰</div>
+            <div class="label">Total Pendapatan</div>
+            <div class="nilai" style="color: var(--hijau-muda)">
+              Rp 1.245.600.000
+            </div>
+            <div class="keterangan">Anggaran ditetapkan TA 2025</div>
+          </div>
+          <div class="kartu-angka belanja">
+            <div class="ikon">🏗️</div>
+            <div class="label">Total Belanja</div>
+            <div class="nilai" style="color: var(--merah)">
+              Rp 1.218.400.000
+            </div>
+            <div class="keterangan">Rencana belanja TA 2025</div>
+          </div>
+          <div class="kartu-angka pembiayaan">
+            <div class="ikon">📋</div>
+            <div class="label">Pembiayaan Netto</div>
+            <div class="nilai" style="color: var(--emas)">Rp 27.200.000</div>
+            <div class="keterangan">SiLPA tahun sebelumnya</div>
+          </div>
+          <div class="kartu-angka saldo">
+            <div class="ikon">⚖️</div>
+            <div class="label">Status Anggaran</div>
+            <div class="nilai" style="color: #5b6abf">Berimbang</div>
+            <div class="keterangan">Pendapatan = Belanja + Pembiayaan</div>
+          </div>
+        </div>
+
+        <section>
+          <div class="seksi-judul">
+            <h3>Komposisi Anggaran</h3>
+            <span class="badge">Grafik</span>
+          </div>
+          <div class="chart-area">
+            <div style="display: flex; gap: 32px; flex-wrap: wrap">
+              <div style="flex: 1; min-width: 200px">
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teks2);
+                    margin-bottom: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                  "
+                >
+                  Sumber Pendapatan
+                </div>
+                <div id="chart-pendapatan"></div>
+              </div>
+              <div style="flex: 1; min-width: 200px">
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teks2);
+                    margin-bottom: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                  "
+                >
+                  Alokasi Belanja
+                </div>
+                <div id="chart-belanja"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PENDAPATAN -->
+      <section id="pendapatan">
+        <div class="seksi-judul">
+          <h3>Rencana Pendapatan Gampong</h3>
+          <span class="badge">TA 2025</span>
+        </div>
+        <div class="tabel-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 100px">Kode</th>
+                <th>Uraian</th>
+                <th style="width: 180px">Anggaran (Rp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="2">
+                  <strong>1. PENDAPATAN ASLI GAMPONG (PAG)</strong>
+                </td>
+                <td><strong>Rp 185.600.000</strong></td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.1.1</td>
+                <td>Hasil Usaha BUMDes</td>
+                <td>Rp 85.000.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.1.2</td>
+                <td>Hasil Aset Gampong (Sewa Gedung)</td>
+                <td>Rp 24.000.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.1.3</td>
+                <td>Swadaya & Partisipasi Masyarakat</td>
+                <td>Rp 36.600.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.1.4</td>
+                <td>Lain-lain Pendapatan Asli Gampong</td>
+                <td>Rp 40.000.000</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>2. TRANSFER</strong></td>
+                <td><strong>Rp 1.060.000.000</strong></td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.2.1</td>
+                <td>Dana Desa (APBN)</td>
+                <td>Rp 720.000.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.2.2</td>
+                <td>Alokasi Dana Gampong (ADG)</td>
+                <td>Rp 240.000.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.2.3</td>
+                <td>Bagi Hasil Pajak & Retribusi</td>
+                <td>Rp 60.000.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.2.4</td>
+                <td>Bantuan Keuangan Provinsi</td>
+                <td>Rp 40.000.000</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>3. LAIN-LAIN PENDAPATAN</strong></td>
+                <td><strong>Rp 0</strong></td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">1.3.1</td>
+                <td>Hibah & Sumbangan Pihak Ketiga</td>
+                <td>Rp 0</td>
+              </tr>
+              <tr class="total-baris">
+                <td colspan="2"><strong>JUMLAH PENDAPATAN</strong></td>
+                <td><strong>Rp 1.245.600.000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BELANJA -->
+      <section id="belanja">
+        <div class="seksi-judul">
+          <h3>Rencana Belanja Gampong</h3>
+          <span class="badge">TA 2025</span>
+        </div>
+        <div class="tabs">
+          <button
+            class="tab-btn aktif"
+            onclick="bukaTab(this, 't-penyelenggaraan')"
+          >
+            Penyelenggaraan
+          </button>
+          <button class="tab-btn" onclick="bukaTab(this, 't-pembangunan')">
+            Pembangunan
+          </button>
+          <button class="tab-btn" onclick="bukaTab(this, 't-pemberdayaan')">
+            Pemberdayaan
+          </button>
+          <button class="tab-btn" onclick="bukaTab(this, 't-penanggulangan')">
+            Penanggulangan
+          </button>
+        </div>
+
+        <div id="t-penyelenggaraan" class="tab-konten aktif">
+          <div class="tabel-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Uraian</th>
+                  <th>Anggaran (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2">
+                    <strong>Bidang Penyelenggaraan Pemerintahan</strong>
+                  </td>
+                  <td><strong>Rp 312.000.000</strong></td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.1.1</td>
+                  <td>Penghasilan Tetap & Tunjangan Geuchik</td>
+                  <td>Rp 52.800.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.1.2</td>
+                  <td>Penghasilan Tetap & Tunjangan Perangkat</td>
+                  <td>Rp 158.400.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.1.3</td>
+                  <td>Operasional Kantor Gampong</td>
+                  <td>Rp 48.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.1.4</td>
+                  <td>Tunjangan & Operasional Tuha Peut</td>
+                  <td>Rp 28.800.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.1.5</td>
+                  <td>Pengelolaan Aset & Administrasi</td>
+                  <td>Rp 24.000.000</td>
+                </tr>
+                <tr class="total-baris">
+                  <td colspan="2"><strong>Subtotal</strong></td>
+                  <td><strong>Rp 312.000.000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="t-pembangunan" class="tab-konten">
+          <div class="tabel-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Uraian</th>
+                  <th>Anggaran (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2">
+                    <strong>Bidang Pelaksanaan Pembangunan</strong>
+                  </td>
+                  <td><strong>Rp 628.400.000</strong></td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.1</td>
+                  <td>Pembangunan/Rehab Jalan Gampong (620 m)</td>
+                  <td>Rp 280.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.2</td>
+                  <td>Saluran Drainase & Irigasi (350 m)</td>
+                  <td>Rp 145.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.3</td>
+                  <td>Pembangunan Posyandu</td>
+                  <td>Rp 85.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.4</td>
+                  <td>Rehab Meunasah/Balai Gampong</td>
+                  <td>Rp 68.400.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.5</td>
+                  <td>Pengelolaan Sampah & Lingkungan</td>
+                  <td>Rp 30.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.2.6</td>
+                  <td>Air Bersih & Sanitasi</td>
+                  <td>Rp 20.000.000</td>
+                </tr>
+                <tr class="total-baris">
+                  <td colspan="2"><strong>Subtotal</strong></td>
+                  <td><strong>Rp 628.400.000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="t-pemberdayaan" class="tab-konten">
+          <div class="tabel-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Uraian</th>
+                  <th>Anggaran (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2">
+                    <strong>Bidang Pembinaan Kemasyarakatan</strong>
+                  </td>
+                  <td><strong>Rp 158.000.000</strong></td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.3.1</td>
+                  <td>Pelatihan & Pemberdayaan Masyarakat</td>
+                  <td>Rp 45.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.3.2</td>
+                  <td>Pembinaan PKK & Karang Taruna</td>
+                  <td>Rp 28.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.3.3</td>
+                  <td>Bantuan Sosial Fakir Miskin</td>
+                  <td>Rp 48.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.3.4</td>
+                  <td>Kegiatan Keagamaan & Budaya</td>
+                  <td>Rp 22.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.3.5</td>
+                  <td>Pembinaan Pemuda & Olahraga</td>
+                  <td>Rp 15.000.000</td>
+                </tr>
+                <tr class="total-baris">
+                  <td colspan="2"><strong>Subtotal</strong></td>
+                  <td><strong>Rp 158.000.000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="t-penanggulangan" class="tab-konten">
+          <div class="tabel-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Uraian</th>
+                  <th>Anggaran (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2">
+                    <strong>Bidang Penanggulangan Bencana & Darurat</strong>
+                  </td>
+                  <td><strong>Rp 120.000.000</strong></td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.4.1</td>
+                  <td>Penanggulangan Bencana</td>
+                  <td>Rp 40.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.4.2</td>
+                  <td>Keadaan Darurat & Mendesak</td>
+                  <td>Rp 30.000.000</td>
+                </tr>
+                <tr class="sub-baris">
+                  <td class="kode">2.4.3</td>
+                  <td>BUMDes & Pengembangan Ekonomi</td>
+                  <td>Rp 50.000.000</td>
+                </tr>
+                <tr class="total-baris">
+                  <td colspan="2"><strong>Subtotal</strong></td>
+                  <td><strong>Rp 120.000.000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 14px;
+            background: var(--hijau);
+            color: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-size: 11px;
+                opacity: 0.8;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+              "
+            >
+              Total Belanja Gampong TA 2025
+            </div>
+            <div
+              style="
+                font-family: &quot;Fraunces&quot;, serif;
+                font-size: 22px;
+                font-weight: 700;
+                margin-top: 4px;
+              "
+            >
+              Rp 1.218.400.000
+            </div>
+          </div>
+          <div
+            style="
+              text-align: right;
+              font-size: 12.5px;
+              opacity: 0.88;
+              line-height: 1.8;
+            "
+          >
+            <div>Pembangunan: 51.6%</div>
+            <div>Pemerintahan: 25.6%</div>
+            <div>Kemasyarakatan: 13.0%</div>
+            <div>Lainnya: 9.8%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMBIAYAAN -->
+      <section id="pembiayaan">
+        <div class="seksi-judul">
+          <h3>Pembiayaan Gampong</h3>
+          <span class="badge">TA 2025</span>
+        </div>
+        <div class="tabel-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Uraian</th>
+                <th>Anggaran (Rp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="2"><strong>A. PENERIMAAN PEMBIAYAAN</strong></td>
+                <td><strong>Rp 27.200.000</strong></td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">3.1.1</td>
+                <td>SiLPA Tahun Sebelumnya</td>
+                <td>Rp 27.200.000</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">3.1.2</td>
+                <td>Pencairan Dana Cadangan</td>
+                <td>Rp 0</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>B. PENGELUARAN PEMBIAYAAN</strong></td>
+                <td><strong>Rp 0</strong></td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">3.2.1</td>
+                <td>Pembentukan Dana Cadangan</td>
+                <td>Rp 0</td>
+              </tr>
+              <tr class="sub-baris">
+                <td class="kode">3.2.2</td>
+                <td>Penyertaan Modal BUMDes</td>
+                <td>Rp 0</td>
+              </tr>
+              <tr class="total-baris">
+                <td colspan="2"><strong>PEMBIAYAAN NETTO</strong></td>
+                <td><strong>Rp 27.200.000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="catatan-box"
+          style="
+            background: var(--hijau-terang);
+            border-left: 4px solid var(--hijau-muda);
+            color: var(--hijau);
+          "
+        >
+          <strong>Catatan:</strong> SiLPA sebesar Rp 27.200.000 merupakan sisa
+          lebih perhitungan anggaran tahun 2024 yang digunakan sebagai
+          penerimaan pembiayaan tahun 2025.
+        </div>
+      </section>
+
+      <!-- REALISASI -->
+      <section id="realisasi">
+        <div class="seksi-judul">
+          <h3>Realisasi Anggaran</h3>
+          <span class="badge">Per April 2025</span>
+        </div>
+        <div class="realisasi-grid">
+          <div class="kartu-realisasi">
+            <div class="judul">💰 Pendapatan</div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin: 8px 0 4px;
+              "
+            >
+              <div class="angka-real" style="color: var(--hijau-muda)">
+                Rp 498.240.000
+              </div>
+              <div class="persen baik">40%</div>
+            </div>
+            <div class="angka-target">dari target Rp 1.245.600.000</div>
+            <div style="margin-top: 10px">
+              <div class="prog-bar-bg">
+                <div
+                  class="prog-bar-fill"
+                  style="width: 40%; background: var(--hijau-muda)"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="kartu-realisasi">
+            <div class="judul">🏗️ Belanja</div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin: 8px 0 4px;
+              "
+            >
+              <div class="angka-real" style="color: var(--merah)">
+                Rp 365.520.000
+              </div>
+              <div class="persen sedang">30%</div>
+            </div>
+            <div class="angka-target">dari target Rp 1.218.400.000</div>
+            <div style="margin-top: 10px">
+              <div class="prog-bar-bg">
+                <div
+                  class="prog-bar-fill"
+                  style="width: 30%; background: var(--merah)"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="kartu-realisasi">
+            <div class="judul">📋 Pembiayaan</div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin: 8px 0 4px;
+              "
+            >
+              <div class="angka-real" style="color: var(--emas)">
+                Rp 27.200.000
+              </div>
+              <div class="persen baik">100%</div>
+            </div>
+            <div class="angka-target">dari target Rp 27.200.000</div>
+            <div style="margin-top: 10px">
+              <div class="prog-bar-bg">
+                <div
+                  class="prog-bar-fill"
+                  style="width: 100%; background: var(--emas)"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="catatan-box"
+          style="
+            background: #fff8e6;
+            border-left: 4px solid var(--emas);
+            color: #7a5c00;
+          "
+        >
+          <strong>Catatan:</strong> Data realisasi per tanggal 30 April 2025.
+          Realisasi belanja yang masih rendah (30%) dikarenakan sebagian besar
+          kegiatan infrastruktur baru dimulai pada triwulan II.
+        </div>
+      </section>
+
+      <!-- PROFIL DESA -->
+      <section id="profil">
+        <div class="seksi-judul">
+          <h3>Profil Gampong</h3>
+          <span class="badge">Data 2024</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Nama Gampong</div>
+            <div class="info-val">Dayah Sinthop</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Kecamatan</div>
+            <div class="info-val">Mila</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Kabupaten</div>
+            <div class="info-val">Pidie</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Provinsi</div>
+            <div class="info-val">Aceh</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Jumlah Penduduk</div>
+            <div class="info-val">950 Jiwa</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Jumlah KK</div>
+            <div class="info-val">350 KK</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Luas Wilayah</div>
+            <div class="info-val">12,4 Km²</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Geuchik</div>
+            <div class="info-val">Cek Dil</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Sekretaris Gampong</div>
+            <div class="info-val">Bang Jack</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Tahun Anggaran</div>
+            <div class="info-val">2025</div>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 22px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 20px;
+          "
+        >
+          <div
+            style="
+              font-weight: 600;
+              margin-bottom: 10px;
+              font-size: 14.5px;
+              color: var(--hijau);
+            "
+          >
+            Visi Gampong
+          </div>
+          <p
+            style="
+              font-family: &quot;Fraunces&quot;, serif;
+              font-style: italic;
+              font-size: 15.5px;
+              color: var(--teks);
+              line-height: 1.7;
+              border-left: 4px solid var(--hijau-muda);
+              padding-left: 14px;
+            "
+          >
+            "Terwujudnya Gampong Dayah Sinthop yang Maju, Mandiri, Sejahtera,
+            dan Berbudaya Islami"
+          </p>
+          <div
+            style="
+              font-weight: 600;
+              margin: 16px 0 10px;
+              font-size: 14.5px;
+              color: var(--hijau);
+            "
+          >
+            Misi Gampong
+          </div>
+          <ul
+            style="
+              padding-left: 20px;
+              font-size: 13.5px;
+              line-height: 2;
+              color: var(--teks);
+            "
+          >
+            <li>
+              Meningkatkan kualitas pemerintahan gampong yang transparan dan
+              akuntabel
+            </li>
+            <li>
+              Mengembangkan potensi ekonomi masyarakat berbasis pertanian dan
+              agrowisata
+            </li>
+            <li>Membangun infrastruktur dasar yang berkualitas dan merata</li>
+            <li>
+              Meningkatkan kualitas pendidikan, kesehatan, dan kesejahteraan
+              masyarakat
+            </li>
+            <li>
+              Melestarikan nilai-nilai budaya, adat istiadat, dan kearifan lokal
+              Aceh
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="margin-bottom: 5px">
+        <strong>Pemerintah Gampong Dayah Sinthop</strong>
+      </div>
+      <div>
+        Kecamatan Mila &nbsp;·&nbsp; Kabupaten Pidie &nbsp;·&nbsp; Provinsi Aceh
+      </div>
+      <div style="margin-top: 8px; font-size: 11px; opacity: 0.65">
+        Dokumen ini merupakan ringkasan APBG Tahun Anggaran 2025 &mdash;
+        Ditetapkan dengan Qanun Gampong
+      </div>
+    </footer>
+
+    <script>
+      function setaktif(el) {
+        document
+          .querySelectorAll("nav a")
+          .forEach((a) => a.classList.remove("aktif"));
+        el.classList.add("aktif");
+      }
+      function bukaTab(btn, id) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("aktif"));
+        document
+          .querySelectorAll(".tab-konten")
+          .forEach((t) => t.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        document.getElementById(id).classList.add("aktif");
+      }
+      function renderChart(containerId, data) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const max = Math.max(...data.map((d) => d.nilai));
+        const total = data.reduce((s, x) => s + x.nilai, 0);
+        let html = "";
+        data.forEach((d) => {
+          const pct = Math.round((d.nilai / total) * 100);
+          const bar = Math.round((d.nilai / max) * 100);
+          html += `<div style="margin-bottom:11px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+              <span style="color:var(--teks)">${d.nama}</span>
+              <span style="font-weight:700; color:var(--teks2)">${pct}%</span>
+            </div>
+            <div class="prog-bar-bg">
+              <div class="prog-bar-fill" style="width:${bar}%; background:${d.warna};"></div>
+            </div>
+            <div style="font-size:11px; color:var(--teks2); margin-top:3px;">${(d.nilai / 1e6).toFixed(0)} Juta</div>
+          </div>`;
+        });
+        el.innerHTML = html;
+      }
+      renderChart("chart-pendapatan", [
+        { nama: "Dana Desa (DD)", nilai: 720000000, warna: "#1a6b3c" },
+        { nama: "Alokasi Dana Gampong", nilai: 240000000, warna: "#2d9e5f" },
+        { nama: "Bagi Hasil & Bantuan", nilai: 100000000, warna: "#5cbe8a" },
+        { nama: "Pendapatan Asli Gampong", nilai: 185600000, warna: "#c8942a" },
+      ]);
+      renderChart("chart-belanja", [
+        { nama: "Pembangunan Fisik", nilai: 628400000, warna: "#1a6b3c" },
+        {
+          nama: "Penyelenggaraan Pemerintahan",
+          nilai: 312000000,
+          warna: "#2d9e5f",
+        },
+        {
+          nama: "Pembinaan Kemasyarakatan",
+          nilai: 158000000,
+          warna: "#c8942a",
+        },
+        {
+          nama: "Penanggulangan & Lainnya",
+          nilai: 120000000,
+          warna: "#5b6abf",
+        },
+      ]);
+    </script>
+  </body>
+</html>
